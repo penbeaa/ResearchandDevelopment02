@@ -1,0 +1,55 @@
+## Visual Studio / .NET
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# NuGet
+project.lock.json
+project.fragment.lock.json
+
+# Build results
+*.dll
+*.exe
+*.appx
+*.msi
+*.nupkg
+
+# Logs
+*.log
+
+# SQL Server MDF/LDF
+*.mdf
+*.ldf
+
+# Visual Studio temporary files
+Cache/
+Temp/
+~$*
+
+# User-specific files
+*.rsuser
+.userprefs
+
+# VS Code
+.vscode/
+
+# Node
+node_modules/
+
+# OneDrive and Windows system files
+OneDrive*/
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Other
+*.db
+*.sqlite

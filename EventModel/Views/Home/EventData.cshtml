@@ -1,0 +1,151 @@
+﻿@model IEnumerable<EventModel.Models.Event>
+
+@{
+    ViewBag.Title = "EventData";
+}
+
+
+
+
+
+    <h2>Events</h2>
+
+    <p>
+        <button class="btn btn-primary" id="create_btn" onclick="create()">Add new Envent</button>
+    </p>
+
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.EventName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Organizer)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Venue)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EventDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EventType)
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.EventName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Organizer)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Venue)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.EventDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.EventType)
+                </td>
+
+                <td>
+
+                    <button class="btn btn-info btn-sm me-1" onclick="cedit(@item.Id)">Update</button>
+                    <button class="btn btn-danger" id="create_btn" onclick="del(@item.Id)">Delete </button>
+
+                </td>
+            </tr>
+        }
+
+    </table>
+
+
+    <div class="modal fade" id="ActionModal" >
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="close"></button>
+                </div>
+                <div class="modal-body" id="=modalbody"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="DeleteModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Delete Event</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">Are you sure want to delete this event?</div>
+                <div class="modal-footer"></div>
+                <button type="button" class="btn btn-danger" id="delYes">Delete</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+
+        var create = function () {
+            $("#modalTitle").html("Add New Event");
+            $("#modalbody").load("/Home/Create", function () {
+                $("#ActionModal").modal("show");
+
+                $("#createForm").submit(function (e) {
+                    e.preventDefault();
+                    $.post("/Home/Create", $(this).serialize(), function (reasponse) {
+                        $("#ActionModal").modal("hide");
+                        if (response.success) {
+                            $("#ActionModal").modal("hide");
+                            location.reload();
+                        } else {
+                            $("#modalbody").html(response);
+                        }
+                    });
+                });
+            });
+        }
+    </script>
+
+    <script>
+        var edit = function (id) {
+            $("#modalTitle").html("Edit Event");
+            $("#modalbody").load("/Home/EditUpdate?id=" + id, function () {
+                $("#ActionModal").modal("show");
+
+                $("#editForm").submit(function (e) {
+                    e.preventDefault();
+                    $.post("/Home/EditUpdate", $(this).serialize(), function (response) {
+                        if (response.success) {
+                            $("#ActionModal").modal("hide");
+                            location.reload();
+                        } else {
+                            $("#modalbody").html(response);
+                        }
+                    });
+                });
+            });
+        }
+    </script>
+
+
+    <script>
+        var del = function (id) {
+            $("#DeleteModal").modal("show");
+            $("#delYes").off("click").on("click", function () {
+                $.post("/Home/Delete?id=" + id, function () {
+                    $("#DeleteModal").modal("hide");
+                    location.reload();
+                });
+            });
+        }
+    </script>
